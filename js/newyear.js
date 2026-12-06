@@ -168,46 +168,101 @@
   var ctx = c.getContext("2d");
   var W = 0, H = 0, dpr = 1, flakes = [];
 
+  // Заготовки снежинок рисуем один раз, потом только копируем (быстро и на слабых телефонах)
+  var SPR = 64; // размер заготовки, px
+  function sprite(draw) {
+    var s = document.createElement("canvas");
+    s.width = s.height = SPR;
+    var g = s.getContext("2d");
+    g.translate(SPR / 2, SPR / 2);
+    draw(g);
+    return s;
+  }
+  // кристалл с 6 лучами и веточками; голубая обводка, чтобы был виден на светлом фоне
+  function crystal(variant) {
+    return sprite(function (g) {
+      var R = SPR * 0.42;
+      function arms(color, width) {
+        g.strokeStyle = color; g.lineWidth = width; g.lineCap = "round";
+        for (var k = 0; k < 6; k++) {
+          g.save(); g.rotate(k * Math.PI / 3);
+          g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -R);
+          var b1 = variant ? 0.45 : 0.55, b2 = variant ? 0.72 : 0.8, l1 = variant ? 0.3 : 0.24, l2 = variant ? 0.18 : 0.15;
+          g.moveTo(0, -R * b1); g.lineTo(-R * l1, -R * (b1 + l1 * 0.9));
+          g.moveTo(0, -R * b1); g.lineTo(R * l1, -R * (b1 + l1 * 0.9));
+          g.moveTo(0, -R * b2); g.lineTo(-R * l2, -R * (b2 + l2 * 0.9));
+          g.moveTo(0, -R * b2); g.lineTo(R * l2, -R * (b2 + l2 * 0.9));
+          g.stroke(); g.restore();
+        }
+      }
+      arms("rgba(60,100,155,.7)", SPR * 0.1); // тень-обводка
+      arms("#ffffff", SPR * 0.05);              // сам кристалл
+      g.fillStyle = "#fff"; g.beginPath(); g.arc(0, 0, SPR * 0.05, 0, 6.283); g.fill();
+    });
+  }
+  // мягкий пушистый снег без резкого края
+  var puff = sprite(function (g) {
+    var gr = g.createRadialGradient(0, 0, 0, 0, 0, SPR / 2);
+    gr.addColorStop(0, "rgba(255,255,255,1)");
+    gr.addColorStop(0.32, "rgba(255,255,255,.98)");
+    gr.addColorStop(0.55, "rgba(170,198,230,.75)");
+    gr.addColorStop(0.8, "rgba(120,160,205,.25)");
+    gr.addColorStop(1, "rgba(120,160,205,0)");
+    g.fillStyle = gr; g.beginPath(); g.arc(0, 0, SPR / 2, 0, 6.283); g.fill();
+  });
+  var CR = [crystal(0), crystal(1)];
+
   function size() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = window.innerWidth; H = window.innerHeight;
     c.width = W * dpr; c.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var n = W < 720 ? 32 : 60;
+    var n = W < 720 ? 36 : 66;
     while (flakes.length < n) flakes.push(make(true));
     flakes.length = n;
   }
+  // z: 0 далеко (мелкий, бледный, медленный) ... 1 близко (крупный, быстрый)
   function make(anyY) {
+    var z = Math.random();
+    var isCrystal = z > 0.74;
+    var size = isCrystal ? 13 + z * 15 : 5 + z * 8;
     return {
       x: Math.random() * W,
-      y: anyY ? Math.random() * H : -10,
-      r: 1.8 + Math.random() * 3,
-      vy: 0.35 + Math.random() * 0.8,
-      vx: -0.25 + Math.random() * 0.5,
+      y: anyY ? Math.random() * H : -size,
+      z: z, s: size, cr: isCrystal ? CR[Math.random() < 0.5 ? 0 : 1] : null,
+      vy: 0.25 + z * 1.1 + Math.random() * 0.2,
+      sway: 0.2 + Math.random() * 0.5,
       ph: Math.random() * 6.28,
-      a: 0.7 + Math.random() * 0.3
+      rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.02,
+      a: 0.6 + z * 0.4
     };
   }
-  var last = 0, running = true;
+  var last = 0, running = true, wind = 0, time = 0;
   function tick(t) {
     if (!running) return;
     var dt = last ? Math.min((t - last) / 16.7, 3) : 1;
-    last = t;
+    last = t; time += dt;
+    // ветер: медленные порывы то влево, то вправо
+    wind = Math.sin(time * 0.004) * 0.6 + Math.sin(time * 0.0113) * 0.35;
     ctx.clearRect(0, 0, W, H);
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];
-      f.ph += 0.02 * dt;
+      f.ph += 0.018 * dt;
       f.y += f.vy * dt;
-      f.x += (f.vx + Math.sin(f.ph) * 0.35) * dt;
-      if (f.y > H + 10 || f.x < -10 || f.x > W + 10) { flakes[i] = make(false); continue; }
-      // белый снег с голубоватой тенью, чтобы был виден и на светлом фоне
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, 6.283);
-      ctx.fillStyle = "rgba(255,255,255," + f.a + ")";
-      ctx.shadowColor = "rgba(80,120,170,.75)";
-      ctx.shadowBlur = 5;
-      ctx.fill();
+      f.x += (Math.sin(f.ph) * f.sway + wind * (0.4 + f.z)) * dt;
+      f.rot += f.vr * dt;
+      if (f.y > H + f.s) { flakes[i] = make(false); continue; }
+      if (f.x < -f.s) f.x = W + f.s; else if (f.x > W + f.s) f.x = -f.s;
+      ctx.globalAlpha = f.a;
+      if (f.cr) {
+        ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot);
+        ctx.drawImage(f.cr, -f.s / 2, -f.s / 2, f.s, f.s);
+        ctx.restore();
+      } else {
+        ctx.drawImage(puff, f.x - f.s / 2, f.y - f.s / 2, f.s, f.s);
+      }
     }
+    ctx.globalAlpha = 1;
     requestAnimationFrame(tick);
   }
   size();
