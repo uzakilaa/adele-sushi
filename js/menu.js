@@ -285,7 +285,7 @@ window.MENU = [
           { l: "2 л", lk: "2 л", p: 1500 }
         ] },
       { id: "d-fanta", img: "img/menu/d-fanta.webp?v=2", n: "Fanta 1 л", nk: "Fanta 1 л", p: 900 },
-      { id: "d-fuse", img: "img/menu/d-tea.webp?v=4", n: "Холодный чай Fuse Tea", nk: "Fuse Tea салқын шайы",
+      { id: "d-fuse", img: "img/menu/d-tea.webp?v=5", n: "Холодный чай Fuse Tea", nk: "Fuse Tea салқын шайы",
         v: [
           { l: "0,5 л", lk: "0,5 л", p: 600 },
           { l: "1 л", lk: "1 л", p: 900 }
