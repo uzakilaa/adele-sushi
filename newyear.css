@@ -53,7 +53,7 @@ html.ny .brand, html.ny .footer__brandrow { position: relative; }
 
 /* ---------- карточка с отсчётом до Нового года ---------- */
 .ny-cd {
-  position: relative; overflow: hidden; max-width: 460px; margin: -6px 0 16px; padding: 14px 16px 16px;
+  position: relative; max-width: 460px; margin: -6px 0 16px; padding: 14px 16px 16px;
   border-radius: 18px; color: #fff;
   background:
     radial-gradient(120% 140% at 100% 0%, rgba(242, 177, 52, .35), transparent 55%),
@@ -61,7 +61,7 @@ html.ny .brand, html.ny .footer__brandrow { position: relative; }
   box-shadow: 0 12px 30px rgba(142, 28, 18, .3);
 }
 .ny-cd::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; pointer-events: none;
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; pointer-events: none; border-radius: 18px 18px 0 0;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='14' preserveAspectRatio='none'%3E%3Cpath d='M0 0H160V5C150 11 140 6 130 9S112 14 100 8 82 5 70 10 50 12 40 7 20 6 10 10 0 6 0 6Z' fill='%23fff' opacity='.95'/%3E%3C/svg%3E") repeat-x;
   background-size: 160px 12px;
 }
@@ -152,3 +152,56 @@ html.ny .footer__card::before {
 @media (prefers-reduced-motion: reduce) {
   .ny-garland::before, .ny-garland::after, .ny-hi__star, .ny-hat, .ny-ball { animation: none !important; }
 }
+
+/* ================= детали: накопившийся снег, сосульки, ёлка, снеговик ================= */
+
+/* сугроб, который лёг сверху на элемент */
+html.ny .qcard::before,
+html.ny .promo::before,
+html.ny .biz-card::before,
+html.ny .hero__ctas .btn::before,
+.ny-logo::before {
+  content: ""; position: absolute; z-index: 3; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 14' preserveAspectRatio='none'%3E%3Cpath d='M0 14C2 8 6 5 12 6 16 2 24 2 28 5 33 1 42 1 47 4 52 0 62 1 66 4 71 1 80 2 84 5 90 3 97 6 100 14Z' fill='%23fff'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  filter: drop-shadow(0 1px 1.5px rgba(60, 100, 150, .45)) drop-shadow(0 0 1px rgba(60, 100, 150, .5));
+}
+/* на карточках сугроб лежит по верхнему краю */
+html.ny .qcard::before { left: -2px; right: -2px; top: -2px; height: 13px; }
+html.ny .promo, html.ny .biz-card { position: relative; }
+html.ny .promo::before, html.ny .biz-card::before { left: -2px; right: -2px; top: -2px; height: 14px; }
+/* на кнопках небольшая шапочка снега чуть над краем */
+html.ny .hero__ctas .btn { position: relative; }
+html.ny .hero__ctas .btn::before { left: 6px; right: 6px; top: -4px; height: 10px; }
+
+/* большой логотип в первом экране (компьютер) */
+.ny-logo { position: relative; display: inline-block; flex: 0 0 auto; border-radius: 28px; }
+.ny-logo::before { left: 10px; right: 10px; top: -12px; height: 20px; filter: drop-shadow(0 2px 2px rgba(60, 100, 150, .55)) drop-shadow(0 0 1px rgba(60, 100, 150, .6)); }
+.ny-logo .ny-icicles { left: 24px; right: 24px; bottom: -14px; }
+@media (max-width: 560px) { .ny-logo { display: none; } }
+
+/* сосульки */
+.ny-icicles {
+  position: absolute; left: 22px; right: 22px; bottom: -13px; height: 16px; pointer-events: none; z-index: 2;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='16'%3E%3Cdefs%3E%3ClinearGradient id='i' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23bcd8f2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23i)' stroke='%2390b4d8' stroke-width='.6'%3E%3Cpath d='M2 0h8l-4 12z'/%3E%3Cpath d='M14 0h6l-3 7z'/%3E%3Cpath d='M24 0h10l-5 15z'/%3E%3Cpath d='M38 0h6l-3 9z'/%3E%3Cpath d='M48 0h9l-4.5 12z'/%3E%3C/g%3E%3C/svg%3E") repeat-x;
+}
+
+/* ёлочка на карточке с отсчётом */
+.ny-tree {
+  position: absolute; right: 14px; top: -44px; width: 42px; height: 57px; pointer-events: none; z-index: 2;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 46'%3E%3Crect x='14.5' y='38' width='5' height='7' rx='1' fill='%237a4a2a'/%3E%3Cpath d='M17 6 L27 20 H22 L30 31 H23 L32 40 H2 L11 31 H4 L12 20 H7 Z' fill='%232e8b57'/%3E%3Cpath d='M17 6 L22 13 L18 14 Z M11 31 L4 31 L9 27 Z M23 31 L30 31 L25 27 Z' fill='%23fff' opacity='.9'/%3E%3Cpath d='M7 20 H12 L10 18 Z M22 20 H27 L24 18 Z M2 40 H32 L29 37 L20 38 L14 37 L5 38 Z' fill='%23fff'/%3E%3Ccircle cx='13' cy='25' r='1.8' fill='%23e2412b'/%3E%3Ccircle cx='21' cy='28' r='1.8' fill='%23f2b134'/%3E%3Ccircle cx='17' cy='18' r='1.6' fill='%233f8fe0'/%3E%3Ccircle cx='10' cy='35' r='1.8' fill='%23f2b134'/%3E%3Ccircle cx='24' cy='35' r='1.8' fill='%23e2412b'/%3E%3Cpath d='M17 0.5 L18.3 3.6 L21.6 3.8 L19 5.9 L19.9 9 L17 7.3 L14.1 9 L15 5.9 L12.4 3.8 L15.7 3.6 Z' fill='%23f2c94c' stroke='%23c99a1a' stroke-width='.4'/%3E%3C/svg%3E") no-repeat center / contain;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .2));
+}
+.ny-tree::after {
+  content: ""; position: absolute; left: 19px; top: 1px; width: 4px; height: 4px; border-radius: 50%;
+  background: #fff3b0; box-shadow: 0 0 8px 3px rgba(255, 220, 90, .8); animation: nyTwinkle 1.8s ease-in-out infinite;
+}
+
+/* снеговик на снежной шапке футера */
+html.ny .footer > .container { position: relative; }
+.ny-snowman {
+  position: absolute; right: 44px; top: -52px; width: 48px; height: 62px; pointer-events: none; z-index: 3;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 52'%3E%3Cg stroke='%2390b4d8' stroke-width='.8'%3E%3Ccircle cx='20' cy='41' r='10.5' fill='%23fff'/%3E%3Ccircle cx='20' cy='25' r='8' fill='%23fff'/%3E%3Ccircle cx='20' cy='13' r='6.2' fill='%23fff'/%3E%3C/g%3E%3Cpath d='M12 23 L3 17 M28 23 L37 16 M5 18 L3 14 M35 17 L38 13' stroke='%237a4a2a' stroke-width='1.4' stroke-linecap='round'/%3E%3Cpath d='M13 18.5 Q20 22 27 18.5 L27 21 Q20 24.5 13 21 Z' fill='%23d8402c'/%3E%3Cpath d='M23 21 l3 6 l-3 .5 Z' fill='%23b3271a'/%3E%3Crect x='13' y='5' width='14' height='2.4' rx='1' fill='%231d1b19'/%3E%3Crect x='15' y='-1' width='10' height='7' rx='1.4' fill='%231d1b19'/%3E%3Crect x='15' y='3.6' width='10' height='1.6' fill='%23d8402c'/%3E%3Ccircle cx='17.6' cy='12' r='.95' fill='%231d1b19'/%3E%3Ccircle cx='22.4' cy='12' r='.95' fill='%231d1b19'/%3E%3Cpath d='M20 13.6 L26 15 L20 15.2 Z' fill='%23f08a24'/%3E%3Ccircle cx='20' cy='26' r='.9' fill='%231d1b19'/%3E%3Ccircle cx='20' cy='30' r='.9' fill='%231d1b19'/%3E%3Ccircle cx='20' cy='38' r='.9' fill='%231d1b19'/%3E%3C/svg%3E") no-repeat center / contain;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .25));
+}
+@media (max-width: 719px) { .ny-snowman { right: 26px; } }
+@media (prefers-reduced-motion: reduce) { .ny-tree::after { animation: none; } }

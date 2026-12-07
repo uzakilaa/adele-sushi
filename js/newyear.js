@@ -88,6 +88,27 @@
   // app.js меняет lang у <html> при переключении языка
   new MutationObserver(setText).observe(root, { attributes: true, attributeFilter: ["lang"] });
 
+  // ---------- детали: ёлочка, сосульки, снег на логотипе, снеговик ----------
+  function deco(cls, parent) {
+    var el = document.createElement("span");
+    el.className = cls; el.setAttribute("aria-hidden", "true");
+    parent.appendChild(el); return el;
+  }
+  deco("ny-tree", cd);
+  deco("ny-icicles", cd);
+  var hl = document.querySelector(".hero__logo");
+  if (hl) {
+    var wrap = document.createElement("span");
+    wrap.className = "ny-logo";
+    hl.parentNode.insertBefore(wrap, hl);
+    wrap.appendChild(hl);
+    deco("ny-icicles", wrap);
+  }
+  var fc = document.querySelector(".footer > .container");
+  if (fc) deco("ny-snowman", fc);
+  // ёлочка во вкладке браузера
+  if (document.title.indexOf("🎄") !== 0) document.title = "🎄 " + document.title;
+
   // ---------- ёлочные шары в первом экране ----------
   var heroBox = document.querySelector(".hero");
   if (heroBox) {
