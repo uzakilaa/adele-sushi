@@ -290,7 +290,7 @@ window.MENU = [
           { l: "0,5 л", lk: "0,5 л", p: 600 },
           { l: "1 л", lk: "1 л", p: 900 }
         ] },
-      { id: "d-piko", img: "img/menu/d-juice.webp?v=4", n: "Сок Piko", nk: "Piko шырыны",
+      { id: "d-piko", img: "img/menu/d-juice.webp?v=5", n: "Сок Piko", nk: "Piko шырыны",
         d: "вкус в ассортименте, уточнит кассир", dk: "дәмі түрлі, кассир нақтылайды",
         v: [
           { l: "0,2 л", lk: "0,2 л", p: 400 },
