@@ -95,15 +95,112 @@
     parent.appendChild(el); return el;
   }
   deco("ny-tree", cd);
-  deco("ny-icicles", cd);
   var hl = document.querySelector(".hero__logo");
+  var wrap = null;
   if (hl) {
-    var wrap = document.createElement("span");
+    wrap = document.createElement("span");
     wrap.className = "ny-logo";
     hl.parentNode.insertBefore(wrap, hl);
     wrap.appendChild(hl);
-    deco("ny-icicles", wrap);
   }
+
+  // ---------- живой сугроб и ледяные сосульки (рисуются под точную ширину) ----------
+  // одинаковая "случайность" при каждой перерисовке, чтобы форма не прыгала
+  function rng(seed) { return function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }; }
+  var uid = 0;
+
+  // сугроб: неровная шапка, свисает по углам, объём за счёт градиента, мерцающие искры
+  function pileSVG(w, r, seed, depth) {
+    var R = rng(seed), id = "p" + (++uid);
+    var base = 22, h = 22 + depth;                // base = линия верхнего края элемента
+    var pts = [], n = Math.max(6, Math.round(w / 38));
+    for (var i = 0; i <= n; i++) {
+      var x = i / n * w;
+      var mid = 1 - Math.abs(i / n - 0.5) * 2;    // посередине сугроб выше
+      pts.push([x, base - 4 - mid * 11 - R() * 6]);
+    }
+    // верхний контур плавной кривой
+    var d = "M" + (-2) + " " + (base + r * 0.55) + " C -3 " + (base - 2) + " 2 " + pts[0][1] + " " + pts[0][0] + " " + pts[0][1];
+    for (var k = 1; k < pts.length; k++) {
+      var p0 = pts[k - 1], p1 = pts[k], cx = (p0[0] + p1[0]) / 2;
+      d += " Q " + p0[0] + " " + (p0[1] - 2 - R() * 3) + " " + cx + " " + ((p0[1] + p1[1]) / 2) + " T " + p1[0] + " " + p1[1];
+    }
+    // правый край свисает по скруглению угла, низ слегка неровный (наплывы)
+    d += " C " + (w + 2) + " " + (base - 2) + " " + (w + 3) + " " + base + " " + (w + 2) + " " + (base + r * 0.55);
+    d += " Q " + (w - r * 0.3) + " " + (base + 2) + " " + (w - r) + " " + (base + 1.5);
+    var m = Math.max(3, Math.round(w / 60));
+    for (var j = m - 1; j >= 1; j--) {
+      var xx = r + (w - 2 * r) * j / m;
+      d += " Q " + (xx + 9) + " " + (base + 4 + R() * 6) + " " + xx + " " + (base + 1.5);
+    }
+    d += " Q " + (r * 0.3) + " " + (base + 2) + " -2 " + (base + r * 0.55) + " Z";
+    var sparks = "";
+    for (var s = 0; s < Math.round(w / 45); s++) {
+      var sx = 8 + R() * (w - 16), sy = base - 2 - R() * 6, du = (1.6 + R() * 2.4).toFixed(2), be = (R() * 3).toFixed(2);
+      sparks += '<circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="1.1" fill="#fff">' +
+        '<animate attributeName="opacity" values="0;1;0" dur="' + du + 's" begin="' + be + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="r" values=".4;1.6;.4" dur="' + du + 's" begin="' + be + 's" repeatCount="indefinite"/></circle>';
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + (h + r * 0.6) + '" viewBox="0 0 ' + w + " " + (h + r * 0.6) + '" overflow="visible">' +
+      '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f6faff"/><stop offset="1" stop-color="#d6e6f6"/></linearGradient>' +
+      '<filter id="' + id + 's" x="-5%" y="-30%" width="110%" height="180%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.3" flood-color="#4f7fb3" flood-opacity=".35"/></filter></defs>' +
+      '<path d="' + d + '" fill="url(#' + id + ')" filter="url(#' + id + 's)"/>' +
+      sparks + "</svg>";
+  }
+
+  // сосульки: разной длины и толщины, полупрозрачный лёд с бликом, иногда падает капля
+  function icicleSVG(w, seed) {
+    var R = rng(seed), id = "i" + (++uid);
+    var out = "", drops = "", x = 6 + R() * 8, maxL = 0;
+    while (x < w - 6) {
+      var bw = 4 + R() * 6, L = 6 + R() * R() * 30;
+      if (R() < 0.18) L = 4 + R() * 4;            // местами совсем короткие наплывы
+      maxL = Math.max(maxL, L);
+      var x0 = x - bw / 2, x1 = x + bw / 2, tip = x + (R() - 0.5) * 1.5;
+      out += '<path d="M' + x0.toFixed(1) + ' 0 C ' + (x0 + bw * 0.15).toFixed(1) + " " + (L * 0.45).toFixed(1) + " " + (tip - 0.8).toFixed(1) + " " + (L * 0.8).toFixed(1) + " " + tip.toFixed(1) + " " + L.toFixed(1) +
+        " C " + (tip + 0.8).toFixed(1) + " " + (L * 0.8).toFixed(1) + " " + (x1 - bw * 0.15).toFixed(1) + " " + (L * 0.45).toFixed(1) + " " + x1.toFixed(1) + ' 0 Z" fill="url(#' + id + ')" stroke="#9cc0e2" stroke-width=".5" stroke-opacity=".7"/>' +
+        '<path d="M' + (x0 + bw * 0.3).toFixed(1) + " 1 Q " + (x0 + bw * 0.35).toFixed(1) + " " + (L * 0.45).toFixed(1) + " " + (tip - 0.3).toFixed(1) + " " + (L * 0.8).toFixed(1) + '" stroke="#fff" stroke-width=".9" fill="none" stroke-linecap="round" opacity=".85"/>';
+      if (L > 16 && R() < 0.5) {
+        var du = (3 + R() * 4).toFixed(2), be = (R() * 5).toFixed(2);
+        drops += '<ellipse cx="' + tip.toFixed(1) + '" cy="' + L.toFixed(1) + '" rx="1.3" ry="1.7" fill="#cfe4f8" stroke="#8fb6de" stroke-width=".4" opacity="0">' +
+          '<animate attributeName="cy" values="' + L.toFixed(1) + ";" + L.toFixed(1) + ";" + (L + 40).toFixed(1) + '" keyTimes="0;.7;1" dur="' + du + 's" begin="' + be + 's" repeatCount="indefinite"/>' +
+          '<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.5;.9;1" dur="' + du + 's" begin="' + be + 's" repeatCount="indefinite"/></ellipse>';
+      }
+      x += bw + 3 + R() * 12;
+    }
+    // снежная полоска у основания сосулек
+    var lip = "M0 0";
+    for (var q = 0; q <= w; q += 14) lip += " Q " + (q + 7) + " " + (2.5 + R() * 2.5) + " " + Math.min(q + 14, w) + " 0";
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + Math.ceil(maxL + 44) + '" overflow="visible">' +
+      '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".45" stop-color="#e3f0fc" stop-opacity=".8"/>' +
+      '<stop offset="1" stop-color="#a9cdee" stop-opacity=".45"/></linearGradient></defs>' +
+      out + drops + '<path d="' + lip + ' Z" fill="#fff"/></svg>';
+  }
+
+  var frosted = [];
+  function frost(el, opt) {
+    var top = document.createElement("span"); top.className = "ny-pile"; top.setAttribute("aria-hidden", "true");
+    var bot = document.createElement("span"); bot.className = "ny-ice"; bot.setAttribute("aria-hidden", "true");
+    el.appendChild(top); el.appendChild(bot);
+    frosted.push({ el: el, top: top, bot: bot, r: opt.r, depth: opt.depth, seed: opt.seed, inset: opt.inset });
+  }
+  function drawFrost() {
+    frosted.forEach(function (f) {
+      var w = Math.round(f.el.getBoundingClientRect().width);
+      if (!w || w === f.w) return;
+      f.w = w;
+      f.top.innerHTML = pileSVG(w, f.r, f.seed, f.depth);
+      f.bot.innerHTML = icicleSVG(Math.max(40, w - f.inset * 2), f.seed + 7);
+      f.bot.style.left = f.inset + "px";
+    });
+  }
+  frost(cd, { r: 18, depth: 6, seed: 11, inset: 16 });
+  if (wrap) frost(wrap, { r: 28, depth: 8, seed: 23, inset: 22 });
+  drawFrost();
+  var ft;
+  window.addEventListener("resize", function () { clearTimeout(ft); ft = setTimeout(drawFrost, 150); });
   var fc = document.querySelector(".footer > .container");
   if (fc) deco("ny-snowman", fc);
   // ёлочка во вкладке браузера
