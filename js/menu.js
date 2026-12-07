@@ -272,12 +272,12 @@ window.MENU = [
     ]
   },
   {
-    id: "drinks", n: "Напитки", nk: "Сусындар", icon: "drink", thumb: "img/menu/d-cola.webp?v=2",
+    id: "drinks", n: "Напитки", nk: "Сусындар", icon: "drink", thumb: "img/menu/d-cola.webp?v=4",
     items: [
-      { id: "d-cola", img: "img/menu/d-cola.webp?v=2", n: "Coca-Cola", nk: "Coca-Cola",
+      { id: "d-cola", img: "img/menu/d-cola.webp?v=4", n: "Coca-Cola", nk: "Coca-Cola",
         v: [
-          { l: "1 л", lk: "1 л", p: 900 },
-          { l: "0,5 л", lk: "0,5 л", p: 600 }
+          { l: "0,5 л", lk: "0,5 л", p: 600 },
+          { l: "1 л", lk: "1 л", p: 900 }
         ] },
       { id: "d-sprite", img: "img/menu/d-sprite.webp?v=3", n: "Sprite", nk: "Sprite",
         v: [
@@ -285,16 +285,16 @@ window.MENU = [
           { l: "2 л", lk: "2 л", p: 1500 }
         ] },
       { id: "d-fanta", img: "img/menu/d-fanta.webp?v=2", n: "Fanta 1 л", nk: "Fanta 1 л", p: 900 },
-      { id: "d-fuse", img: "img/menu/d-tea.webp?v=2", n: "Холодный чай Fuse Tea", nk: "Fuse Tea салқын шайы",
+      { id: "d-fuse", img: "img/menu/d-tea.webp?v=4", n: "Холодный чай Fuse Tea", nk: "Fuse Tea салқын шайы",
         v: [
-          { l: "1 л", lk: "1 л", p: 900 },
-          { l: "0,5 л", lk: "0,5 л", p: 600 }
+          { l: "0,5 л", lk: "0,5 л", p: 600 },
+          { l: "1 л", lk: "1 л", p: 900 }
         ] },
-      { id: "d-piko", img: "img/menu/d-juice.webp?v=2", n: "Сок Piko", nk: "Piko шырыны",
+      { id: "d-piko", img: "img/menu/d-juice.webp?v=4", n: "Сок Piko", nk: "Piko шырыны",
         d: "вкус в ассортименте, уточнит кассир", dk: "дәмі түрлі, кассир нақтылайды",
         v: [
-          { l: "1 л", lk: "1 л", p: 1000 },
-          { l: "0,2 л", lk: "0,2 л", p: 400 }
+          { l: "0,2 л", lk: "0,2 л", p: 400 },
+          { l: "1 л", lk: "1 л", p: 1000 }
         ] },
       { id: "d-pulpy", img: "img/menu/d-pulpy.webp?v=3", n: "Сок Piko Pulpy 1 л", nk: "Piko Pulpy шырыны 1 л", p: 1000,
         d: "с кусочками мякоти", dk: "жеміс еті бар" },
