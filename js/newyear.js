@@ -335,15 +335,15 @@
     W = window.innerWidth; H = window.innerHeight;
     c.width = W * dpr; c.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var n = W < 720 ? 36 : 66;
+    var n = W < 720 ? 32 : 58;
     while (flakes.length < n) flakes.push(make(true));
     flakes.length = n;
   }
   // z: 0 далеко (мелкий, бледный, медленный) ... 1 близко (крупный, быстрый)
   function make(anyY) {
     var z = Math.random();
-    var isCrystal = z > 0.74;
-    var size = isCrystal ? 13 + z * 15 : 5 + z * 8;
+    var isCrystal = z > 0.82;
+    var size = isCrystal ? 8 + z * 9 : 4 + z * 6;
     return {
       x: Math.random() * W,
       y: anyY ? Math.random() * H : -size,
@@ -352,7 +352,7 @@
       sway: 0.2 + Math.random() * 0.5,
       ph: Math.random() * 6.28,
       rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.02,
-      a: 0.6 + z * 0.4
+      a: 0.5 + z * 0.4
     };
   }
   var last = 0, running = true, wind = 0, time = 0;
