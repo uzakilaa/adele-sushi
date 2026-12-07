@@ -198,6 +198,7 @@
     combo: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="24" width="44" height="30" rx="4"/><path d="M6 18h52v8H6zM32 18v36"/><path d="M32 18c-4-8-14-10-14-4s10 4 14 4c4 0 14 2 14-4s-10-4-14 4z"/></svg>',
     fries: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 26h32l-4 30H20z"/><path d="M22 26V8M28 26V5M34 26V7M40 26V10M44 26V14"/><path d="M24 40c4 3 12 3 16 0"/></svg>',
     waffle: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="44" height="36" rx="6"/><path d="M10 26h44M10 38h44M24 14v36M40 14v36"/></svg>',
+    drink: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 22h28l-4 32H22z"/><path d="M20 34h24"/><path d="M36 22l6-14h6"/></svg>',
     star: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8l6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/><path d="M50 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>'
   };
 

@@ -270,5 +270,37 @@ window.MENU = [
       { id: "w-fruit", img: "img/menu/w-cond.webp", n: "Вафли с фруктами", nk: "Жемісті вафли", p: 1200 },
       { id: "w-ice", img: "img/menu/w-ice.webp", n: "Вафли с мороженым", nk: "Балмұздақты вафли", p: 1600 }
     ]
+  },
+  {
+    id: "drinks", n: "Напитки", nk: "Сусындар", icon: "drink", thumb: "img/menu/d-cola.webp",
+    items: [
+      { id: "d-cola", img: "img/menu/d-cola.webp", n: "Coca-Cola", nk: "Coca-Cola",
+        v: [
+          { l: "0,5 л", lk: "0,5 л", p: 600 },
+          { l: "1 л", lk: "1 л", p: 900 }
+        ] },
+      { id: "d-sprite", img: "img/menu/d-sprite.webp", n: "Sprite", nk: "Sprite",
+        v: [
+          { l: "1 л", lk: "1 л", p: 900 },
+          { l: "2 л", lk: "2 л", p: 1500 }
+        ] },
+      { id: "d-fanta", img: "img/menu/d-fanta.webp", n: "Fanta 1 л", nk: "Fanta 1 л", p: 900 },
+      { id: "d-fuse", img: "img/menu/d-tea.webp", n: "Холодный чай Fuse Tea", nk: "Fuse Tea салқын шайы",
+        v: [
+          { l: "0,5 л", lk: "0,5 л", p: 600 },
+          { l: "1 л", lk: "1 л", p: 900 }
+        ] },
+      { id: "d-piko", img: "img/menu/d-juice.webp", n: "Сок Piko", nk: "Piko шырыны",
+        d: "вкус в ассортименте, уточнит кассир", dk: "дәмі түрлі, кассир нақтылайды",
+        v: [
+          { l: "0,2 л", lk: "0,2 л", p: 400 },
+          { l: "1 л", lk: "1 л", p: 1000 }
+        ] },
+      { id: "d-pulpy", img: "img/menu/d-pulpy.webp", n: "Сок Piko Pulpy 1 л", nk: "Piko Pulpy шырыны 1 л", p: 1000,
+        d: "с кусочками мякоти", dk: "жеміс еті бар" },
+      { id: "d-ayran", img: "img/menu/d-ayran.webp", n: "Турецкий айран", nk: "Түрік айраны", p: 400 },
+      { id: "d-bonaqua", img: "img/menu/d-water.webp", n: "Вода Bonaqua без газа 1 л", nk: "Bonaqua газсыз суы 1 л", p: 450 },
+      { id: "d-saryagash", img: "img/menu/d-miner.webp", n: "Минеральная вода «Сарыағаш»", nk: "«Сарыағаш» минералды суы", p: 400 }
+    ]
   }
 ];
