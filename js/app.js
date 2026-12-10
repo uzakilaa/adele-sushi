@@ -25,6 +25,7 @@
       heroKicker: "Доставка суши, роллов и пиццы", heroPromise: "минут к названному времени · готовим на открытой кухне",
       promosTitle: "Акции", faqTitle: "Частые вопросы", faqChip: "Вопросы",
       lunchTitle: "Бизнес-ланчи", lunchSub: "Выгодные наборы на обед: экономия до 2 350 ₸.", lunchOnly: "Только по будням",
+      modeFood: "Кухня", modeBar: "Бар", modeAria: "Меню кухни или бара",
       moreVariants: "ещё варианты", inCart: "Уже в корзине",
       lunchLockedBtn: "Пн-чт 11:00-16:00", lunchLockedToast: "Бизнес-ланчи можно заказать пн-чт с 11:00 до 16:00",
       lunchModalTitle: "Бизнес-ланчи сейчас недоступны", lunchModalText: "Выгодные наборы на обед можно заказать с понедельника по четверг, с 11:00 до 16:00.",
@@ -86,6 +87,7 @@
       heroKicker: "Суши, ролл және пицца жеткізу", heroPromise: "минут дәлдікпен айтқан уақытқа · ашық ас үйде дайындаймыз",
       promosTitle: "Акциялар", faqTitle: "Жиі қойылатын сұрақтар", faqChip: "Сұрақтар",
       lunchTitle: "Бизнес-ланчтар", lunchSub: "Түскі асқа тиімді жиынтықтар: 2 350 ₸-ге дейін үнем.", lunchOnly: "Тек жұмыс күндері",
+      modeFood: "Ас мәзірі", modeBar: "Бар", modeAria: "Ас мәзірі немесе бар",
       moreVariants: "басқа нұсқалар", inCart: "Себетте бар",
       lunchLockedBtn: "Дс-Бс 11:00-16:00", lunchLockedToast: "Бизнес-ланчқа Дс-Бс күндері 11:00-ден 16:00-ге дейін тапсырыс беруге болады",
       lunchModalTitle: "Бизнес-ланчтар қазір қолжетімсіз", lunchModalText: "Түскі асқа арналған тиімді жиынтықтарға дүйсенбіден бейсенбіге дейін, 11:00-ден 16:00-ге дейін тапсырыс беруге болады.",
@@ -138,7 +140,13 @@
     try { localStorage.setItem("adele_" + key, JSON.stringify(val)); } catch (e) { /* ignore */ }
   }
 
+  // разделы бара (bar: true в menu.js); остальное = кухня
+  var BAR_IDS = MENU.filter(function (c) { return c.bar; }).map(function (c) { return c.id; });
+  function catMode(id) { return BAR_IDS.indexOf(id) !== -1 ? "bar" : "food"; }
+  var hashCat = (location.hash.match(/^#cat-([\w-]+)$/) || [])[1];
+
   var state = {
+    mode: hashCat ? catMode(hashCat) : "food",
     lang: load("lang", "ru") === "kk" ? "kk" : "ru",
     cart: load("cart", {}),      // { "itemId|variantIndex": qty }
     sel: {},                      // выбранный вариант в карточке: { itemId: index }
@@ -288,13 +296,23 @@
 
   function matches(it) {
     if (!state.query) return true;
-    var hay = norm([it.n, it.nk, it.d, it.dk].concat((it.v || []).map(function (v) { return v.l + " " + (v.lk || ""); })).join(" "));
+    var hay = norm([it.n, it.nk, it.d, it.dk, it.s].concat((it.v || []).map(function (v) { return v.l + " " + (v.lk || ""); })).join(" "));
     return hay.indexOf(state.query) !== -1;
   }
 
   function renderMenu() {
     var html = "", chips = "", any = false;
+    var split = BAR_IDS.length > 0 && !state.query;
+    if (BAR_IDS.length) {
+      chips += '<div class="mode-sw" role="group" aria-label="' + esc(t("modeAria")) + '">' +
+        ["food", "bar"].map(function (m) {
+          var on = state.mode === m;
+          return '<button type="button" class="mode-sw__btn' + (on ? " is-on" : "") + '" data-mode="' + m + '" aria-pressed="' + on + '">' +
+            ICONS[m === "bar" ? "drink" : "roll"] + "<span>" + esc(t(m === "bar" ? "modeBar" : "modeFood")) + "</span></button>";
+        }).join("") + "</div>";
+    }
     MENU.forEach(function (cat) {
+      if (split && (cat.bar ? "bar" : "food") !== state.mode) return;
       var items = cat.items.filter(function (it) { return !it.hidden && matches(it); });
       if (!items.length) return;
       any = true;
@@ -317,6 +335,25 @@
     // чипы «въезжают» только при первой загрузке, а не при каждом поиске
     if (!catsEl.classList.contains("no-intro")) setTimeout(function () { catsEl.classList.add("no-intro"); }, 900);
   }
+
+  function setMode(m, scroll) {
+    if (m === state.mode) return;
+    state.mode = m;
+    renderMenu();
+    if (scroll) {
+      var hh = $(".header") ? $(".header").offsetHeight : 120;
+      window.scrollTo({ top: menuEl.getBoundingClientRect().top + window.pageYOffset - hh - 8, behavior: "smooth" });
+    }
+  }
+  catsEl.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-mode]");
+    if (b) setMode(b.getAttribute("data-mode"), true);
+  });
+  // ссылка на раздел другого меню (акции, «Выбрать сет», «Выбрать ланч»): сначала переключаем меню
+  document.addEventListener("click", function (e) {
+    var l = e.target.closest && e.target.closest('a[href^="#cat-"]');
+    if (l && !state.query) setMode(catMode(l.getAttribute("href").slice(5)), false);
+  }, true);
 
   /* Cards fade up as they scroll into view */
   var revealIo = null;

@@ -15,6 +15,7 @@ window.MENU = [
   {
     id: "new", n: "Новинки", nk: "Жаңалықтар", icon: "star", thumb: "img/menu/sashe.webp",
     items: [
+      { id: "n-temaki", img: "img/menu/n-temaki.webp", n: "Темаки с лососем", nk: "Албыртты темаки", p: 1700 },
       { id: "sashe", img: "img/menu/sashe.webp", n: "Блюдо «Саше»", nk: "«Саше» тағамы",
         v: [
           { l: "с курицей", lk: "тауық етімен", p: 2300 },
@@ -30,6 +31,19 @@ window.MENU = [
     ]
   },
   {
+    id: "lunch", n: "Бизнес-ланчи", nk: "Бизнес-ланчтар", icon: "combo", thumb: "img/menu/l-sashe.webp",
+    note: "Пн-чт, 11:00-16:00", notek: "Дс-Бс, 11:00-16:00",
+    items: [
+      { id: "l-panini", img: "img/menu/l-panini.webp", n: "Панини + фри + кола 0,5 л", nk: "Панини + фри + кола 0,5 л", p: 2100, old: 2500 },
+      { id: "l-cal", img: "img/menu/l-cal.webp", n: "Калифорния темпура + фри + кола 0,5 л", nk: "Калифорния темпура + фри + кола 0,5 л", p: 2500, old: 3250 },
+      { id: "l-sashe", img: "img/menu/l-sashe.webp", n: "Саше + фри + кола 0,5 л", nk: "Саше + фри + кола 0,5 л", p: 2600, old: 3500 },
+      { id: "l-pep", img: "img/menu/l-pep.webp", n: "Пепперони + кола 0,5 л", nk: "Пепперони + кола 0,5 л", p: 2700, old: 3000 },
+      { id: "l-two", img: "img/menu/l-two.webp", n: "Обед на двоих", nk: "Екеуге түскі ас", p: 4900, old: 6800,
+        d: "2 саше + 2 фри + кола 1 л", dk: "2 саше + 2 фри + кола 1 л" },
+      { id: "l-three", img: "img/menu/l-three.webp", n: "Обед на троих", nk: "Үшеуге түскі ас", p: 7200, old: 9550,
+        d: "2 саше + Калифорния темпура + 3 фри + кола 1 л", dk: "2 саше + Калифорния темпура + 3 фри + кола 1 л" }
+    ]
+  },  {
     id: "combo", n: "Комбо", nk: "Комбо", icon: "combo", thumb: "img/menu/c-family.webp",
     items: [
       { id: "c-two", img: "img/menu/c-two.webp", n: "Комбо для двоих", nk: "Екі адамға арналған комбо", p: 5200,
@@ -67,20 +81,7 @@ window.MENU = [
         dk: "пиццалар: пепперони, тауық, чикен 14 дана, фри 2 порц." }
     ]
   },
-  {
-    id: "lunch", n: "Бизнес-ланчи", nk: "Бизнес-ланчтар", icon: "combo", thumb: "img/menu/l-sashe.webp",
-    note: "Пн-чт, 11:00-16:00", notek: "Дс-Бс, 11:00-16:00",
-    items: [
-      { id: "l-panini", img: "img/menu/l-panini.webp", n: "Панини + фри + кола 0,5 л", nk: "Панини + фри + кола 0,5 л", p: 2100, old: 2500 },
-      { id: "l-cal", img: "img/menu/l-cal.webp", n: "Калифорния темпура + фри + кола 0,5 л", nk: "Калифорния темпура + фри + кола 0,5 л", p: 2500, old: 3250 },
-      { id: "l-sashe", img: "img/menu/l-sashe.webp", n: "Саше + фри + кола 0,5 л", nk: "Саше + фри + кола 0,5 л", p: 2600, old: 3500 },
-      { id: "l-pep", img: "img/menu/l-pep.webp", n: "Пепперони + кола 0,5 л", nk: "Пепперони + кола 0,5 л", p: 2700, old: 3000 },
-      { id: "l-two", img: "img/menu/l-two.webp", n: "Обед на двоих", nk: "Екеуге түскі ас", p: 4900, old: 6800,
-        d: "2 саше + 2 фри + кола 1 л", dk: "2 саше + 2 фри + кола 1 л" },
-      { id: "l-three", img: "img/menu/l-three.webp", n: "Обед на троих", nk: "Үшеуге түскі ас", p: 7200, old: 9550,
-        d: "2 саше + Калифорния темпура + 3 фри + кола 1 л", dk: "2 саше + Калифорния темпура + 3 фри + кола 1 л" }
-    ]
-  },
+
   {
     id: "pizza", n: "Пицца", nk: "Пицца", icon: "pizza", thumb: "img/menu/p-pep.webp",
     items: [
@@ -272,35 +273,35 @@ window.MENU = [
     ]
   },
   {
-    id: "drinks", n: "Напитки", nk: "Сусындар", icon: "drink", thumb: "img/menu/d-cola.webp?v=4",
+    id: "drinks", bar: true, n: "Холодные напитки", nk: "Салқын сусындар", icon: "drink", thumb: "img/menu/d-cola.webp?v=4",
     items: [
-      { id: "d-cola", img: "img/menu/d-cola.webp?v=4", n: "Coca-Cola", nk: "Coca-Cola",
+      { id: "d-cola", s: "кока-кола кола", img: "img/menu/d-cola.webp?v=4", n: "Coca-Cola", nk: "Coca-Cola",
         v: [
           { l: "0,5 л", lk: "0,5 л", p: 600 },
           { l: "1 л", lk: "1 л", p: 900 }
         ] },
-      { id: "d-sprite", img: "img/menu/d-sprite.webp?v=3", n: "Sprite", nk: "Sprite",
+      { id: "d-sprite", s: "спрайт", img: "img/menu/d-sprite.webp?v=3", n: "Sprite", nk: "Sprite",
         v: [
           { l: "1 л", lk: "1 л", p: 900 },
           { l: "2 л", lk: "2 л", p: 1500 }
         ] },
-      { id: "d-fanta", img: "img/menu/d-fanta.webp?v=2", n: "Fanta 1 л", nk: "Fanta 1 л", p: 900 },
-      { id: "d-fuse", img: "img/menu/d-tea.webp?v=5", n: "Холодный чай Fuse Tea", nk: "Fuse Tea салқын шайы",
+      { id: "d-fanta", s: "фанта", img: "img/menu/d-fanta.webp?v=2", n: "Fanta 1 л", nk: "Fanta 1 л", p: 900 },
+      { id: "d-fuse", s: "фьюз фьюсти фьюс ти чай", img: "img/menu/d-tea.webp?v=5", n: "Холодный чай Fuse Tea", nk: "Fuse Tea салқын шайы",
         v: [
           { l: "0,5 л", lk: "0,5 л", p: 600 },
           { l: "1 л", lk: "1 л", p: 900 }
         ] },
-      { id: "d-piko", img: "img/menu/d-juice.webp?v=5", n: "Сок Piko", nk: "Piko шырыны",
+      { id: "d-piko", s: "пико сок", img: "img/menu/d-juice.webp?v=5", n: "Сок Piko", nk: "Piko шырыны",
         d: "вкус в ассортименте, уточнит кассир", dk: "дәмі түрлі, кассир нақтылайды",
         v: [
           { l: "0,2 л", lk: "0,2 л", p: 400 },
           { l: "1 л", lk: "1 л", p: 1000 }
         ] },
-      { id: "d-pulpy", img: "img/menu/d-pulpy.webp?v=3", n: "Сок Piko Pulpy 1 л", nk: "Piko Pulpy шырыны 1 л", p: 1000,
+      { id: "d-pulpy", s: "пико пальпи сок", img: "img/menu/d-pulpy.webp?v=3", n: "Сок Piko Pulpy 1 л", nk: "Piko Pulpy шырыны 1 л", p: 1000,
         d: "с кусочками мякоти", dk: "жеміс еті бар" },
-      { id: "d-ayran", img: "img/menu/d-ayran.webp?v=2", n: "Турецкий айран", nk: "Түрік айраны", p: 400 },
-      { id: "d-bonaqua", img: "img/menu/d-water.webp?v=3", n: "Вода Bonaqua без газа 1 л", nk: "Bonaqua газсыз суы 1 л", p: 450 },
-      { id: "d-saryagash", img: "img/menu/d-miner.webp?v=3", n: "Минеральная вода «Сарыағаш»", nk: "«Сарыағаш» минералды суы", p: 400 }
+      { id: "d-ayran", s: "айран", img: "img/menu/d-ayran.webp?v=2", n: "Турецкий айран", nk: "Түрік айраны", p: 400 },
+      { id: "d-bonaqua", s: "бонаква вода", img: "img/menu/d-water.webp?v=3", n: "Вода Bonaqua без газа 1 л", nk: "Bonaqua газсыз суы 1 л", p: 450 },
+      { id: "d-saryagash", s: "сарыагаш минералка вода", img: "img/menu/d-miner.webp?v=3", n: "Минеральная вода «Сарыағаш»", nk: "«Сарыағаш» минералды суы", p: 400 }
     ]
   }
 ];

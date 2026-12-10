@@ -986,3 +986,18 @@ html, body { overflow-x: clip; }
   background: #fff6e0; color: #7a5300; border: 1px solid #f1dca6; border-radius: 12px;
   padding: 8px 12px; font-size: 13px; margin: 0 0 10px;
 }
+
+/* Переключатель «Кухня / Бар» в начале ленты категорий */
+.mode-sw {
+  position: sticky; left: 0; z-index: 3; flex: 0 0 auto; display: inline-flex; gap: 2px; padding: 3px;
+  border-radius: 999px; background: var(--card); border: 1px solid var(--line);
+  box-shadow: 10px 0 12px -8px rgba(29, 27, 25, .25);
+}
+.mode-sw__btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 13px 0 10px; border: 0;
+  border-radius: 999px; background: transparent; color: var(--muted); font-weight: 600; font-size: 13.5px;
+  white-space: nowrap; transition: background .2s, color .2s;
+}
+.mode-sw__btn svg { width: 18px; height: 18px; flex: none; }
+.mode-sw__btn:hover { color: var(--ink); }
+.mode-sw__btn.is-on { background: var(--ink); color: #fff; }
