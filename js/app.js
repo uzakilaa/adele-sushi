@@ -25,7 +25,7 @@
       heroKicker: "Доставка суши, роллов и пиццы", heroPromise: "минут к названному времени · готовим на открытой кухне",
       promosTitle: "Акции", faqTitle: "Частые вопросы", faqChip: "Вопросы",
       lunchTitle: "Бизнес-ланчи", lunchSub: "Выгодные наборы на обед: экономия до 2 350 ₸.", lunchOnly: "Только по будням",
-      modeFood: "Кухня", modeBar: "Бар", modeAria: "Меню кухни или бара",
+      modeFood: "Основное меню", modeBar: "Барное меню", modeFoodS: "Меню", modeBarS: "Бар", modeAria: "Меню кухни или бара",
       moreVariants: "ещё варианты", inCart: "Уже в корзине",
       lunchLockedBtn: "Пн-чт 11:00-16:00", lunchLockedToast: "Бизнес-ланчи можно заказать пн-чт с 11:00 до 16:00",
       lunchModalTitle: "Бизнес-ланчи сейчас недоступны", lunchModalText: "Выгодные наборы на обед можно заказать с понедельника по четверг, с 11:00 до 16:00.",
@@ -87,7 +87,7 @@
       heroKicker: "Суши, ролл және пицца жеткізу", heroPromise: "минут дәлдікпен айтқан уақытқа · ашық ас үйде дайындаймыз",
       promosTitle: "Акциялар", faqTitle: "Жиі қойылатын сұрақтар", faqChip: "Сұрақтар",
       lunchTitle: "Бизнес-ланчтар", lunchSub: "Түскі асқа тиімді жиынтықтар: 2 350 ₸-ге дейін үнем.", lunchOnly: "Тек жұмыс күндері",
-      modeFood: "Ас мәзірі", modeBar: "Бар", modeAria: "Ас мәзірі немесе бар",
+      modeFood: "Негізгі мәзір", modeBar: "Бар мәзірі", modeFoodS: "Мәзір", modeBarS: "Бар", modeAria: "Ас мәзірі немесе бар",
       moreVariants: "басқа нұсқалар", inCart: "Себетте бар",
       lunchLockedBtn: "Дс-Бс 11:00-16:00", lunchLockedToast: "Бизнес-ланчқа Дс-Бс күндері 11:00-ден 16:00-ге дейін тапсырыс беруге болады",
       lunchModalTitle: "Бизнес-ланчтар қазір қолжетімсіз", lunchModalText: "Түскі асқа арналған тиімді жиынтықтарға дүйсенбіден бейсенбіге дейін, 11:00-ден 16:00-ге дейін тапсырыс беруге болады.",
@@ -308,7 +308,9 @@
         ["food", "bar"].map(function (m) {
           var on = state.mode === m;
           return '<button type="button" class="mode-sw__btn' + (on ? " is-on" : "") + '" data-mode="' + m + '" aria-pressed="' + on + '">' +
-            ICONS[m === "bar" ? "drink" : "roll"] + "<span>" + esc(t(m === "bar" ? "modeBar" : "modeFood")) + "</span></button>";
+            ICONS[m === "bar" ? "drink" : "roll"] +
+            '<span class="mode-sw__lg">' + esc(t(m === "bar" ? "modeBar" : "modeFood")) + "</span>" +
+            '<span class="mode-sw__sm">' + esc(t(m === "bar" ? "modeBarS" : "modeFoodS")) + "</span></button>";
         }).join("") + "</div>";
     }
     MENU.forEach(function (cat) {

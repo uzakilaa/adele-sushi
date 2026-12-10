@@ -1001,3 +1001,8 @@ html, body { overflow-x: clip; }
 .mode-sw__btn svg { width: 18px; height: 18px; flex: none; }
 .mode-sw__btn:hover { color: var(--ink); }
 .mode-sw__btn.is-on { background: var(--ink); color: #fff; }
+.mode-sw__sm { display: none; }
+@media (max-width: 719px) {
+  .mode-sw__lg { display: none; }
+  .mode-sw__sm { display: inline; }
+}
