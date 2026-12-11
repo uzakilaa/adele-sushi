@@ -1,10 +1,17 @@
 /*
- * Новогоднее оформление. Включается в config.js (newYear: true)
- * или для показа по ссылке с ?ny=1. Без этого файл ничего не делает.
+ * Новогоднее оформление. В config.js: newYear: "auto" = само включается с 1 декабря
+ * по 15 января (время Казахстана), true = всегда, false = никогда.
+ * Посмотреть вне сезона: ссылка с ?ny=1.
  */
 (function () {
   "use strict";
-  var on = (window.CONFIG && window.CONFIG.newYear) || /[?&]ny=1(&|$)/.test(location.search);
+  // дата по Казахстану (UTC+5); для проверки можно подставить ?nydate=2027-01-16
+  var test = (location.search.match(/[?&]nydate=(\d{4})-(\d{2})-(\d{2})/) || []);
+  var kz = test.length ? new Date(Date.UTC(+test[1], +test[2] - 1, +test[3], 12)) : new Date(Date.now() + 5 * 3600 * 1000);
+  var month = kz.getUTCMonth(), day = kz.getUTCDate();
+  var season = month === 11 || (month === 0 && day <= 15);
+  var cfg = window.CONFIG && window.CONFIG.newYear;
+  var on = cfg === true || (cfg === "auto" && season) || /[?&]ny=1(&|$)/.test(location.search);
   if (!on) return;
 
   var root = document.documentElement;
@@ -12,8 +19,7 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Новый год по времени Казахстана (UTC+5)
-  var now = new Date();
-  var year = now.getUTCMonth() === 11 ? now.getUTCFullYear() + 1 : now.getUTCFullYear();
+  var year = month === 11 ? kz.getUTCFullYear() + 1 : kz.getUTCFullYear();
   var NY = Date.UTC(year, 0, 1, 0, 0, 0) - 5 * 3600 * 1000;
 
   var TXT = {
