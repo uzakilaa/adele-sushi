@@ -273,15 +273,15 @@ window.MENU = [
     ]
   },
   {
-    id: "drinks", bar: true, n: "Холодные напитки", nk: "Салқын сусындар", icon: "drink", thumb: "img/menu/d-cola.webp?v=4",
+    id: "drinks", bar: true, n: "Холодные напитки", nk: "Салқын сусындар", icon: "drink", thumb: "img/menu/d-cola1.webp",
     items: [
-      { id: "d-cola", s: "кока-кола кола", img: "img/menu/d-cola.webp?v=4", n: "Coca-Cola 0,5 л", nk: "Coca-Cola 0,5 л", p: 600 },
+      { id: "d-cola", s: "кока-кола кола", img: "img/menu/d-cola1.webp", n: "Coca-Cola 0,5 л", nk: "Coca-Cola 0,5 л", p: 600 },
       { id: "d-cola1", s: "кока-кола кола", img: "img/menu/d-cola1.webp", n: "Coca-Cola 1 л", nk: "Coca-Cola 1 л", p: 900 },
       { id: "d-sprite", s: "спрайт", img: "img/menu/d-sprite.webp?v=3", n: "Sprite 1 л", nk: "Sprite 1 л", p: 900 },
-      { id: "d-sprite2", s: "спрайт", img: "img/menu/d-sprite2.webp", n: "Sprite 2 л", nk: "Sprite 2 л", p: 1500 },
+      { id: "d-sprite2", s: "спрайт", img: "img/menu/d-sprite.webp?v=3", n: "Sprite 2 л", nk: "Sprite 2 л", p: 1500 },
       { id: "d-fanta", s: "фанта", img: "img/menu/d-fanta.webp?v=2", n: "Fanta 1 л", nk: "Fanta 1 л", p: 900 },
-      { id: "d-fuse", s: "фьюз фьюсти фьюс ти чай", img: "img/menu/d-tea.webp?v=5", n: "Холодный чай Fuse Tea 0,5 л", nk: "Fuse Tea салқын шайы 0,5 л", p: 600 },
-      { id: "d-fuse1", s: "фьюз фьюсти фьюс ти чай", img: "img/menu/d-tea1.webp", n: "Холодный чай Fuse Tea 1 л", nk: "Fuse Tea салқын шайы 1 л", p: 900 },
+      { id: "d-fuse", s: "фьюз фьюсти фьюс ти чай", img: "img/menu/d-tea.webp?v=5", n: "Fuse Tea 0,5 л", nk: "Fuse Tea 0,5 л", p: 600 },
+      { id: "d-fuse1", s: "фьюз фьюсти фьюс ти чай", img: "img/menu/d-tea.webp?v=5", n: "Fuse Tea 1 л", nk: "Fuse Tea 1 л", p: 900 },
       { id: "d-piko02", s: "пико сок маленький", img: "img/menu/d-piko02.webp", n: "Сок Piko 0,2 л", nk: "Piko шырыны 0,2 л", p: 400,
         d: "вкус в ассортименте, уточнит кассир", dk: "дәмі түрлі, кассир нақтылайды" },
       { id: "d-piko1", s: "пико сок", img: "img/menu/d-piko1.webp", n: "Сок Piko 1 л", nk: "Piko шырыны 1 л", p: 1000,
