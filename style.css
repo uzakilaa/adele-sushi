@@ -1006,3 +1006,13 @@ html, body { overflow-x: clip; }
   .mode-sw__lg { display: none; }
   .mode-sw__sm { display: inline; }
 }
+
+/* Выбор объёма прямо на карточке */
+.card__sizes { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; }
+.size-btn {
+  height: 30px; min-width: 46px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink); font-weight: 600; font-size: 13px; cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.size-btn:hover { border-color: var(--ink); }
+.size-btn.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }

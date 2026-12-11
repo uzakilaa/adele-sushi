@@ -26,7 +26,7 @@
       promosTitle: "Акции", faqTitle: "Частые вопросы", faqChip: "Вопросы",
       lunchTitle: "Бизнес-ланчи", lunchSub: "Выгодные наборы на обед: экономия до 2 350 ₸.", lunchOnly: "Только по будням",
       modeFood: "Основное меню", modeBar: "Барное меню", modeFoodS: "Меню", modeBarS: "Бар", modeAria: "Меню кухни или бара",
-      moreVariants: "ещё варианты", inCart: "Уже в корзине",
+      chooseSize: "Выберите объём", moreVariants: "ещё варианты", inCart: "Уже в корзине",
       lunchLockedBtn: "Пн-чт 11:00-16:00", lunchLockedToast: "Бизнес-ланчи можно заказать пн-чт с 11:00 до 16:00",
       lunchModalTitle: "Бизнес-ланчи сейчас недоступны", lunchModalText: "Выгодные наборы на обед можно заказать с понедельника по четверг, с 11:00 до 16:00.",
       lunchNextToday: "Сегодня с 11:00", lunchNextTomorrow: "Завтра с 11:00", lunchNextMonday: "В понедельник с 11:00",
@@ -88,7 +88,7 @@
       promosTitle: "Акциялар", faqTitle: "Жиі қойылатын сұрақтар", faqChip: "Сұрақтар",
       lunchTitle: "Бизнес-ланчтар", lunchSub: "Түскі асқа тиімді жиынтықтар: 2 350 ₸-ге дейін үнем.", lunchOnly: "Тек жұмыс күндері",
       modeFood: "Негізгі мәзір", modeBar: "Бар мәзірі", modeFoodS: "Мәзір", modeBarS: "Бар", modeAria: "Ас мәзірі немесе бар",
-      moreVariants: "басқа нұсқалар", inCart: "Себетте бар",
+      chooseSize: "Көлемін таңдаңыз", moreVariants: "басқа нұсқалар", inCart: "Себетте бар",
       lunchLockedBtn: "Дс-Бс 11:00-16:00", lunchLockedToast: "Бизнес-ланчқа Дс-Бс күндері 11:00-ден 16:00-ге дейін тапсырыс беруге болады",
       lunchModalTitle: "Бизнес-ланчтар қазір қолжетімсіз", lunchModalText: "Түскі асқа арналған тиімді жиынтықтарға дүйсенбіден бейсенбіге дейін, 11:00-ден 16:00-ге дейін тапсырыс беруге болады.",
       lunchNextToday: "Бүгін 11:00-ден бастап", lunchNextTomorrow: "Ертең 11:00-ден бастап", lunchNextMonday: "Дүйсенбіде 11:00-ден бастап",
@@ -232,6 +232,21 @@
     return '<span class="price">' + money(price) + old + "</span>" + ctrl;
   }
 
+  // короткие варианты (0,5 л / 1 л, 7 шт / 14 шт) выбираются прямо на карточке
+  function shortVars(it) {
+    if (!it.v) return false;
+    var on = it.v.filter(function (x) { return !x.off; });
+    return on.length > 1 && on.length <= 4 && on.every(function (x) { return vlabel(x).length <= 6; });
+  }
+  function sizesHtml(it) {
+    var sel = selVi(it);
+    return '<div class="card__sizes" role="group" aria-label="' + esc(t("chooseSize")) + '">' +
+      it.v.map(function (v, i) {
+        if (v.off) return "";
+        return '<button type="button" class="size-btn' + (i === sel ? " is-on" : "") + '" data-vi="' + i + '" aria-pressed="' + (i === sel) + '">' + esc(vlabel(v)) + "</button>";
+      }).join("") + "</div>";
+  }
+
   function cardHtml(it, icon) {
     var media = it.img
       ? (it.fit === "contain" ? '<img class="bg" src="' + esc(it.img) + '" alt="" aria-hidden="true" loading="lazy">' : "") +
@@ -240,7 +255,7 @@
       : '<div class="ph">' + ICONS[icon || "roll"] + "</div>";
     // На карточке только фото, название и цена. Описание и варианты открываются в окне блюда.
     var sel = selVi(it);
-    var varNote = it.v && it.v.filter(function (x) { return !x.off; }).length > 1 ? '<p class="card__var">' + esc(vlabel(it.v[sel])) + " · " + esc(t("moreVariants")) + "</p>" : "";
+    var varNote = shortVars(it) ? sizesHtml(it) : it.v && it.v.filter(function (x) { return !x.off; }).length > 1 ? '<p class="card__var">' + esc(vlabel(it.v[sel])) + " · " + esc(t("moreVariants")) + "</p>" : "";
     return '<article class="card" data-id="' + it.id + '">' +
       '<button type="button" class="card__open" data-open aria-label="' + esc(name(it)) + '">' +
         '<div class="card__media' + (it.fit === "contain" ? " is-contain" : "") + (it.shape ? " card__media--" + it.shape : "") + '">' + media +
@@ -380,6 +395,8 @@
     if (!card) return;
     var it = ITEMS[id];
     $(".card__foot", card).innerHTML = cardFootHtml(it);
+    var sz = $(".card__sizes", card);
+    if (sz) sz.outerHTML = sizesHtml(it);
     var vn = $(".card__var", card);
     if (vn && it.v) vn.textContent = vlabel(it.v[selVi(it)]) + " · " + t("moreVariants");
   }
@@ -387,6 +404,8 @@
   menuEl.addEventListener("click", function (e) {
     var card = e.target.closest(".card"); if (!card) return;
     var id = card.getAttribute("data-id"), it = ITEMS[id];
+    var size = e.target.closest(".size-btn");
+    if (size) { state.sel[id] = Number(size.getAttribute("data-vi")); refreshCard(id); return; }
     var act = e.target.closest("[data-act]");
     if (act && act.getAttribute("data-act") === "locked") { openLunchInfo(); return; }
     if (act) {
